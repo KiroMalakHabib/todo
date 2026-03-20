@@ -1,0 +1,78 @@
+{
+  "@@locale": "en",
+  "appTitle": "Smart Task Manager",
+  "tasksTitleAll": "My Tasks",
+  "filterAll": "All",
+  "filterTodo": "Todo",
+  "filterInProgress": "In Progress",
+  "filterDone": "Done",
+  "filterArchived": "Archived",
+  "newTask": "New Task",
+  "taskTitle": "Title",
+  "taskDescription": "Description",
+  "taskPriority": "Priority",
+  "taskDueDate": "Due Date",
+  "createTask": "Create Task",
+  "deleteTask": "Delete Task",
+  "deleteConfirm": "This action cannot be undone.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "save": "Save",
+  "signInWithGoogle": "Continue with Google",
+  "retry": "Retry",
+  "noTasksYet": "No tasks yet.\nTap + to create one!",
+
+  "settingsTitle": "Settings",
+  "settingsSectionAppearance": "Appearance",
+  "settingsTheme": "Theme",
+  "settingsPrimaryColor": "Primary Color",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "System default",
+
+  "settingsSectionAutomation": "Automation",
+  "settingsNotifications": "Push Notifications",
+  "settingsNotificationsSubtitle": "Receive alerts for task updates",
+  "settingsPriorityEscalation": "Priority Escalation",
+  "settingsPriorityEscalationEnabled": "Enable priority escalation",
+  "settingsPriorityEscalationSubtitle": "Every {days} day(s) without progress",
+  "@settingsPriorityEscalationSubtitle": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "settingsPriorityEscalationDesc": "Increase priority after how many days without progress?",
+  "settingsAutoArchive": "Auto Archive",
+  "settingsAutoArchiveEnabled": "Enable auto archiving",
+  "settingsAutoArchiveSubtitle": "Archive tasks after {days} day(s) in Done",
+  "@settingsAutoArchiveSubtitle": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "settingsAutoArchiveDesc": "Archive completed tasks after how many days?",
+
+  "settingsSectionData": "Data",
+  "settingsClearAllTasks": "Clear All Tasks",
+  "settingsClearAllTasksSubtitle": "Permanently delete all your tasks",
+  "settingsClearAllTasksDialogTitle": "Clear All Tasks?",
+  "settingsClearAllTasksDialogBody": "This will permanently delete all your tasks. This action cannot be undone.",
+  "settingsClearAll": "Clear All",
+  "settingsClearedSuccess": "All tasks cleared",
+  "settingsFailedToClear": "Failed to clear tasks: {error}",
+  "@settingsFailedToClear": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+
+  "settingsSectionAccount": "Account",
+  "signOut": "Sign Out",
+  "settingsDeleteAccount": "Delete Account",
+  "settingsDeleteAccountSubtitle": "Permanently delete your account and data",
+  "settingsDeleteAccountDialogTitle": "Delete Account?",
+  "settingsDeleteAccountDialogBody": "This will permanently delete your account and all associated data. This cannot be undone.",
+  "settingsFailedToDeleteAccount": "Failed to delete account: {error}",
+  "@settingsFailedToDeleteAccount": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "settingsFailedToSave": "Failed to save: {error}",
+  "@settingsFailedToSave": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+
+  "settingsDays": "day(s)"
+}

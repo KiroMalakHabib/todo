@@ -1,0 +1,9 @@
+app_identifier("com.yourcompany.smarttaskmanager")
+
+# Android
+json_key_file("fastlane/secrets/play-store-key.json")
+
+# iOS
+apple_id("your@email.com")
+itc_team_id("YOUR_ITC_TEAM_ID")
+team_id("YOUR_TEAM_ID")

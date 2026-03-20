@@ -1,0 +1,78 @@
+{
+  "@@locale": "ar",
+  "appTitle": "مدير المهام الذكي",
+  "tasksTitleAll": "مهامي",
+  "filterAll": "الكل",
+  "filterTodo": "قيد الانتظار",
+  "filterInProgress": "جارٍ التنفيذ",
+  "filterDone": "منجز",
+  "filterArchived": "مؤرشف",
+  "newTask": "مهمة جديدة",
+  "taskTitle": "العنوان",
+  "taskDescription": "الوصف",
+  "taskPriority": "الأولوية",
+  "taskDueDate": "تاريخ الاستحقاق",
+  "createTask": "إنشاء مهمة",
+  "deleteTask": "حذف المهمة",
+  "deleteConfirm": "لا يمكن التراجع عن هذا الإجراء.",
+  "cancel": "إلغاء",
+  "delete": "حذف",
+  "save": "حفظ",
+  "signInWithGoogle": "المتابعة باستخدام Google",
+  "retry": "إعادة المحاولة",
+  "noTasksYet": "لا توجد مهام بعد.\nاضغط + لإنشاء مهمة!",
+
+  "settingsTitle": "الإعدادات",
+  "settingsSectionAppearance": "المظهر",
+  "settingsTheme": "السمة",
+  "settingsPrimaryColor": "اللون الرئيسي",
+  "settingsLanguage": "اللغة",
+  "settingsLanguageSystem": "افتراضي النظام",
+
+  "settingsSectionAutomation": "الأتمتة",
+  "settingsNotifications": "الإشعارات",
+  "settingsNotificationsSubtitle": "تلقي تنبيهات لتحديثات المهام",
+  "settingsPriorityEscalation": "تصعيد الأولوية",
+  "settingsPriorityEscalationEnabled": "تفعيل تصعيد الأولوية",
+  "settingsPriorityEscalationSubtitle": "كل {days} يوم بدون تقدم",
+  "@settingsPriorityEscalationSubtitle": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "settingsPriorityEscalationDesc": "زيادة الأولوية بعد كم يوم بدون تقدم؟",
+  "settingsAutoArchive": "الأرشفة التلقائية",
+  "settingsAutoArchiveEnabled": "تفعيل الأرشفة التلقائية",
+  "settingsAutoArchiveSubtitle": "أرشفة المهام بعد {days} يوم في حالة منجز",
+  "@settingsAutoArchiveSubtitle": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "settingsAutoArchiveDesc": "أرشفة المهام المكتملة بعد كم يوم؟",
+
+  "settingsSectionData": "البيانات",
+  "settingsClearAllTasks": "مسح كل المهام",
+  "settingsClearAllTasksSubtitle": "حذف جميع مهامك نهائياً",
+  "settingsClearAllTasksDialogTitle": "مسح كل المهام؟",
+  "settingsClearAllTasksDialogBody": "سيؤدي هذا إلى حذف جميع مهامك نهائياً. لا يمكن التراجع عن هذا الإجراء.",
+  "settingsClearAll": "مسح الكل",
+  "settingsClearedSuccess": "تم مسح جميع المهام",
+  "settingsFailedToClear": "فشل مسح المهام: {error}",
+  "@settingsFailedToClear": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+
+  "settingsSectionAccount": "الحساب",
+  "signOut": "تسجيل الخروج",
+  "settingsDeleteAccount": "حذف الحساب",
+  "settingsDeleteAccountSubtitle": "حذف حسابك وبياناتك نهائياً",
+  "settingsDeleteAccountDialogTitle": "حذف الحساب؟",
+  "settingsDeleteAccountDialogBody": "سيؤدي هذا إلى حذف حسابك وجميع البيانات المرتبطة به نهائياً. لا يمكن التراجع عن ذلك.",
+  "settingsFailedToDeleteAccount": "فشل حذف الحساب: {error}",
+  "@settingsFailedToDeleteAccount": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "settingsFailedToSave": "فشل الحفظ: {error}",
+  "@settingsFailedToSave": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+
+  "settingsDays": "يوم"
+}

@@ -1,0 +1,139 @@
+# Smart Task Manager — Fastlane configuration
+# Usage:
+#   fastlane android beta        → build & upload Android beta to Play Store internal track
+#   fastlane android release     → promote to production
+#   fastlane ios beta            → build & upload iOS beta to TestFlight
+#   fastlane ios release         → submit for App Store review
+
+default_platform(:android)
+
+# ── Shared helpers ────────────────────────────────────────────────────────────
+
+def flutter_build_number
+  # Use CI build number or timestamp as build number
+  ENV["BUILD_NUMBER"] || Time.now.strftime("%Y%m%d%H%M")
+end
+
+def run_flutter_tests
+  sh("flutter test --coverage --reporter compact")
+end
+
+def bump_version(build_number)
+  sh("flutter pub run cider bump build --build-number #{build_number}")
+end
+
+# ── Android ───────────────────────────────────────────────────────────────────
+
+platform :android do
+  before_all do
+    ensure_env_vars(env_vars: ["PLAY_STORE_JSON_KEY"])
+  end
+
+  desc "Run Flutter tests"
+  lane :test do
+    run_flutter_tests
+  end
+
+  desc "Build and upload to Play Store internal track (beta)"
+  lane :beta do
+    build_number = flutter_build_number
+    bump_version(build_number)
+
+    run_flutter_tests
+
+    # Build release AAB
+    sh("flutter build appbundle --release --build-number #{build_number} --dart-define=API_BASE_URL=#{ENV['API_BASE_URL']}")
+
+    upload_to_play_store(
+      track: "internal",
+      aab: "../build/app/outputs/bundle/release/app-release.aab",
+      json_key: ENV["PLAY_STORE_JSON_KEY"],
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+    )
+
+    slack(
+      message: "Android beta #{build_number} uploaded to Play Store internal track",
+      success: true,
+    ) if ENV["SLACK_URL"]
+  end
+
+  desc "Promote internal track to production"
+  lane :release do
+    upload_to_play_store(
+      track: "internal",
+      track_promote_to: "production",
+      json_key: ENV["PLAY_STORE_JSON_KEY"],
+    )
+  end
+
+  error do |lane, exception|
+    slack(
+      message: "Android #{lane} failed: #{exception.message}",
+      success: false,
+    ) if ENV["SLACK_URL"]
+  end
+end
+
+# ── iOS ───────────────────────────────────────────────────────────────────────
+
+platform :ios do
+  before_all do
+    ensure_env_vars(env_vars: ["MATCH_GIT_URL", "MATCH_PASSWORD"])
+  end
+
+  desc "Sync certificates & profiles"
+  lane :certificates do
+    match(
+      type: "appstore",
+      readonly: is_ci,
+      git_url: ENV["MATCH_GIT_URL"],
+      password: ENV["MATCH_PASSWORD"],
+    )
+  end
+
+  desc "Run Flutter tests"
+  lane :test do
+    run_flutter_tests
+  end
+
+  desc "Build and upload to TestFlight (beta)"
+  lane :beta do
+    build_number = flutter_build_number
+    bump_version(build_number)
+
+    run_flutter_tests
+    certificates
+
+    sh("flutter build ipa --release --build-number #{build_number} --dart-define=API_BASE_URL=#{ENV['API_BASE_URL']}")
+
+    upload_to_testflight(
+      ipa: "../build/ios/ipa/smart_task_manager.ipa",
+      skip_waiting_for_build_processing: true,
+    )
+
+    slack(
+      message: "iOS beta #{build_number} uploaded to TestFlight",
+      success: true,
+    ) if ENV["SLACK_URL"]
+  end
+
+  desc "Submit for App Store review"
+  lane :release do
+    certificates
+
+    deliver(
+      submit_for_review: true,
+      automatic_release: false,
+      force: true,
+    )
+  end
+
+  error do |lane, exception|
+    slack(
+      message: "iOS #{lane} failed: #{exception.message}",
+      success: false,
+    ) if ENV["SLACK_URL"]
+  end
+end

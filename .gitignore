@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+.pub-cache/
+
+# Build outputs
+dist/
+build/
+*.aab
+*.ipa
+*.apk
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+backend/.env
+backend/.env.local
+backend/.env.development
+
+# Firebase credentials
+firebase-adminsdk-*.json
+*-firebase-adminsdk-*.json
+google-services.json
+GoogleService-Info.plist
+firebase_options.dart
+
+
+# Fastlane secrets
+mobile/fastlane/secrets/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Flutter
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.dart_tool/
+# mobile/pubspec.lock — intentionally tracked for reproducible builds
+
+# Docker
+docker-compose.override.yml
+
+# Kubernetes secrets (never commit real secrets)
+k8s/secrets.yaml
+!k8s/secrets.example.yaml
+
+# Misc
+.DS_Store
+coverage/
+*.log
